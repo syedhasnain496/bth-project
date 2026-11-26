@@ -1,0 +1,13 @@
+services:
+  expense-tracker:
+    build: ./apps/expense-tracker
+    ports: ["5001:5000"]
+  loan-calculator:
+    build: ./apps/loan-calculator
+    ports: ["5002:5000"]
+  budget-planner:
+    build: ./apps/budget-planner
+    ports: ["5003:5000"]
+  invoice-generator:
+    build: ./apps/invoice-generator
+    ports: ["5004:5000"]
