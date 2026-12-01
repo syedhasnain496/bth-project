@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: reports-job
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: reports-app
+              image: reports-app:1.0.1
+              env:
+                - name: APP_VERSION
+                  value: "1.0.1"
+                # - name: S3_BUCKET
+                #   value: "<YOUR_BUCKET_NAME>"
+              volumeMounts:
+                - name: reports-storage
+                  mountPath: /reports
+          volumes:
+            - name: reports-storage
+              emptyDir: {}
